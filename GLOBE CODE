@@ -1,0 +1,46 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <meta charset="UTF-8">
+  <title>World Video Globe</title>
+  <style>
+    body { margin: 0; }
+    #globe { width: 100vw; height: 100vh; }
+  </style>
+</head>
+<body>
+  <div id="globe"></div>
+
+  <script src="https://unpkg.com/three"></script>
+  <script src="https://unpkg.com/globe.gl"></script>
+
+  <script>
+    const cities = [
+      {
+        name: "New York",
+        lat: 40.7128,
+        lng: -74.0060,
+        video: "https://www.youtube.com/embed/VIDEO_ID"
+      },
+      {
+        name: "Paris",
+        lat: 48.8566,
+        lng: 2.3522,
+        video: "https://www.youtube.com/embed/VIDEO_ID"
+      }
+    ];
+
+    const globe = Globe()
+      (document.getElementById('globe'))
+      .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
+      .pointsData(cities)
+      .pointLat(d => d.lat)
+      .pointLng(d => d.lng)
+      .pointAltitude(0.01)
+      .pointRadius(0.2)
+      .onPointClick(d => {
+        window.open(d.video, "_blank");
+      });
+  </script>
+</body>
+</html>
