@@ -1,18 +1,25 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <meta charset="UTF-8">
+  <meta charset="UTF-8" />
   <title>World Video Globe</title>
   <style>
-    body { margin: 0; }
-    #globe { width: 100vw; height: 100vh; }
+    body {
+      margin: 0;
+      overflow: hidden;
+    }
+    #globe {
+      width: 100vw;
+      height: 100vh;
+    }
   </style>
 </head>
 <body>
   <div id="globe"></div>
 
-  <script src="https://unpkg.com/three"></script>
-  <script src="https://unpkg.com/globe.gl"></script>
+  <!-- REQUIRED LIBRARIES -->
+  <script src="https://unpkg.com/three@0.150.1/build/three.min.js"></script>
+  <script src="https://unpkg.com/globe.gl@2.32.1/dist/globe.gl.min.js"></script>
 
   <script>
     const cities = [
@@ -31,13 +38,13 @@
     ];
 
     const globe = Globe()
-      (document.getElementById('globe'))
-      .globeImageUrl('//unpkg.com/three-globe/example/img/earth-dark.jpg')
+      (document.getElementById("globe"))
+      .globeImageUrl("https://unpkg.com/three-globe/example/img/earth-dark.jpg")
       .pointsData(cities)
       .pointLat(d => d.lat)
       .pointLng(d => d.lng)
-      .pointAltitude(0.01)
-      .pointRadius(0.2)
+      .pointAltitude(0.02)
+      .pointRadius(0.3)
       .onPointClick(d => {
         window.open(d.video, "_blank");
       });
